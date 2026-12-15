@@ -1,0 +1,90 @@
+:root {
+  --encre: #1d2433;
+  --doux: #5b6475;
+  --fond: #f6f7f9;
+  --carte: #ffffff;
+  --bord: #dde1e8;
+  --accent: #1f4e8c;
+  --vert: #1c7c3c;
+  --vert-fond: #e8f5ec;
+  --rouge: #b42318;
+  --rouge-fond: #fdecea;
+  --gris: #5b6475;
+  --gris-fond: #eef0f3;
+  --jaune-fond: #fff6db;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--encre);
+  background: var(--fond);
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; word-break: break-all; }
+a { color: var(--accent); }
+
+.entete {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+  padding: 0.8rem 1.5rem; background: var(--carte); border-bottom: 1px solid var(--bord);
+}
+.marque { display: flex; gap: 0.7rem; align-items: center; }
+.marque small { display: block; color: var(--doux); }
+.logo { font-size: 1.6rem; color: var(--accent); }
+nav { display: flex; gap: 0.3rem; }
+nav a { padding: 0.45rem 0.9rem; border-radius: 6px; text-decoration: none; color: var(--encre); }
+nav a.actif { background: var(--accent); color: #fff; }
+
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+h1 { margin-top: 0; }
+h2 { font-size: 1.1rem; margin-top: 0; }
+.intro { color: var(--doux); max-width: 70ch; }
+.petit { font-size: 0.88rem; color: var(--doux); }
+footer { text-align: center; color: var(--doux); font-size: 0.85rem; padding: 2rem 1rem; }
+
+.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 1.2rem; margin: 1rem 0; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.grille .carte { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.depot {
+  border: 2px dashed var(--bord); border-radius: 10px; padding: 1.6rem 1rem; text-align: center; cursor: pointer;
+  background: var(--carte); display: flex; flex-direction: column; gap: 0.3rem;
+}
+.depot:hover, .depot.survol, .depot:focus { border-color: var(--accent); outline: none; }
+.depot small { color: var(--doux); }
+
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+input, select { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--bord); border-radius: 6px; }
+button {
+  font: inherit; padding: 0.55rem 1rem; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.danger { background: var(--rouge); }
+
+.resultat { margin-top: 1.2rem; }
+.fichier { color: var(--doux); margin: 0; }
+.empreinte { display: inline-block; background: var(--gris-fond); padding: 0.1rem 0.35rem; border-radius: 4px; }
+.verdict { border-radius: 10px; padding: 1rem 1.2rem; border-left: 6px solid; }
+.verdict ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.titre-verdict { font-size: 1.6rem; font-weight: 700; }
+.verdict.ok { background: var(--vert-fond); border-color: var(--vert); color: var(--vert); }
+.verdict.revoque { background: var(--rouge-fond); border-color: var(--rouge); color: var(--rouge); }
+.verdict.inconnu { background: var(--gris-fond); border-color: var(--gris); color: var(--gris); }
+
+.encadre { border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; }
+.encadre.erreur { background: var(--rouge-fond); color: var(--rouge); }
+.encadre.alerte { background: var(--jaune-fond); }
+.encadre.ok-doux { background: var(--vert-fond); }
+.texte-erreur { color: var(--rouge); }
+
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; margin: 0; }
+dt { color: var(--doux); }
+dd { margin: 0; }
+.controles { list-style: none; padding: 0; }
+.controles li { padding: 0.25rem 0; }
+.controles li.ok span { color: var(--vert); font-weight: 700; }
+.controles li.ko span { color: var(--rouge); font-weight: 700; }
+.journal { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+.journal li.ok { color: var(--vert); }
+.journal li.erreur { color: var(--rouge); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid var(--bord); vertical-align: top; }
