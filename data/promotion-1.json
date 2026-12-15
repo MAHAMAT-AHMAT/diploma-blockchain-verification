@@ -1,0 +1,18 @@
+{
+  "format": "diplochain-promotion-v1",
+  "idPromotion": 1,
+  "libelle": "Démo Ingénierie Informatique 2026 (2026-12-14T21:42:43)",
+  "racine": "0xfd36b615bb90163d88922cb7e9fb0ecf1802f1e185a58d24c8e8d6f709058050",
+  "nombreDiplomes": 5,
+  "adresseContrat": "0xcBE2511BD65003c56c2d36Ab631C2a8eb8f1db8e",
+  "chainId": 1337,
+  "transaction": "0xe7af1799d1307b8abec2600dbe403539c5fa0388c709a215e3d0931bd70ed81e",
+  "feuille": "keccak256(bytes.concat(keccak256(abi.encode(empreinte)))) - StandardMerkleTree OpenZeppelin, type bytes32",
+  "empreintes": [
+    "0x33098fc0620d684495b9f83265a62c063c8e28a862243b9db8794e14c72565bd",
+    "0x4911c7d548b53bc126d23957b13ef0d342d56cafcfa8ed37a795dc035726ad2d",
+    "0x58c7326e63a3c21ca93dea0733826504bcd43b2aa67d44f017219420c609153c",
+    "0xc318685c4dc9274e35caca1b171c70b213043d89adb313e73d613c0acdde80e4",
+    "0xcce757ce85311a38ebf1e7568cfa8a6aef55dc62c2319aee2f20b20a8b4ffca2"
+  ]
+}
