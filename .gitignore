@@ -1,0 +1,9 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+typechain-types/
+.env
+notes1.txt
+notes2.txt
+dep.txt

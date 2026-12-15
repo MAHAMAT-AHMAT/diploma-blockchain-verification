@@ -1,0 +1,17 @@
+{
+  "name": "diplochain-mundiapolis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DiploChain Mundiapolis : vérification de diplômes par empreinte SHA-256 sur blockchain (Projet 3, module Blockchain)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node:ganache": "echo \"Lancer Ganache sur http://127.0.0.1:7545 (chainId 1337)\""
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "6.1.2",
+    "@openzeppelin/contracts": "5.6.1",
+    "@openzeppelin/merkle-tree": "1.0.8",
+    "hardhat": "2.30.0"
+  }
+}
