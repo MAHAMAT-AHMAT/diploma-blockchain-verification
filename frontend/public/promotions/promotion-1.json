@@ -1,0 +1,14 @@
+{
+  "format": "diplochain-promotion-v1",
+  "idPromotion": 1,
+  "libelle": "test",
+  "racine": "0xc550a8f5a77020e531c269db0fd4aa6d40a959896a0fc30200c416eead634db4",
+  "nombreDiplomes": 1,
+  "adresseContrat": "0x0CA57f09E9be62082E994D81555b14c103C4af10",
+  "chainId": 11155111,
+  "transaction": "0xacef5ee8c32f62e8e0712e7449f37e2e05524c1bf1759d93b87e32fd12d66ad8",
+  "feuille": "keccak256(bytes.concat(keccak256(abi.encode(empreinte)))) - StandardMerkleTree OpenZeppelin, type bytes32",
+  "empreintes": [
+    "0x7364451d84bf2e771d323cfb943074e303b5239c376791323da5b2d6cff750da"
+  ]
+}

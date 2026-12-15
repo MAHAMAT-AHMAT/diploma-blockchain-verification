@@ -1,0 +1,476 @@
+{
+  "application": "DiploChain Mundiapolis",
+  "reseau": "sepolia",
+  "chainId": 11155111,
+  "adresse": "0x0CA57f09E9be62082E994D81555b14c103C4af10",
+  "universite": "0xe80e4f3B456a913e47413F8157d64c7f313318bC",
+  "nomEtablissement": "Université Mundiapolis",
+  "transactionDeploiement": "0x29030a83e3d60d03c5440676f01b9be5aa09f25551118b1e57808c4ce70e5192",
+  "DOMAINE_OFFICIEL": "mundiapolis.ma",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "nomEtablissement_",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "universite",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "valeur",
+          "type": "bytes32"
+        }
+      ],
+      "name": "DejaEmis",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "empreinte",
+          "type": "bytes32"
+        }
+      ],
+      "name": "DejaRevoque",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "empreinte",
+          "type": "bytes32"
+        }
+      ],
+      "name": "DiplomeInconnu",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "LibelleVide",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        }
+      ],
+      "name": "PromotionDejaRevoquee",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        }
+      ],
+      "name": "PromotionInexistante",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ValeurNulle",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "empreinte",
+          "type": "bytes32"
+        }
+      ],
+      "name": "DiplomeEmis",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "empreinte",
+          "type": "bytes32"
+        }
+      ],
+      "name": "DiplomeRevoque",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "racineMerkle",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "libelle",
+          "type": "string"
+        }
+      ],
+      "name": "PromotionEmise",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        }
+      ],
+      "name": "PromotionRevoquee",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "dateEmissionIndividuelle",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "dateRevocation",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "empreinte",
+          "type": "bytes32"
+        }
+      ],
+      "name": "emettreDiplome",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "racine",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "libelle",
+          "type": "string"
+        }
+      ],
+      "name": "emettrePromotion",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "empreinte",
+          "type": "bytes32"
+        }
+      ],
+      "name": "feuille",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nomEtablissement",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nombrePromotions",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        }
+      ],
+      "name": "promotion",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "racineMerkle",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "string",
+              "name": "libelle",
+              "type": "string"
+            },
+            {
+              "internalType": "uint64",
+              "name": "dateEmission",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "dateRevocation",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct DiplomeRegistry.Promotion",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "racineUtilisee",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "empreinte",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "preuve",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "revoquerDiplome",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        }
+      ],
+      "name": "revoquerPromotion",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "empreinte",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "idPromotion",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "preuve",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "verifier",
+      "outputs": [
+        {
+          "internalType": "enum DiplomeRegistry.Statut",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ]
+}
